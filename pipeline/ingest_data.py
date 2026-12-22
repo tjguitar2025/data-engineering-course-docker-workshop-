@@ -51,7 +51,7 @@ def main(
     url = f"{prefix}yellow_tripdata_{year}-{month:02d}.csv.gz"
 
     engine = create_engine(
-        f"postgresql://{pg_user}:{pg_pass}@{pg_host}:{pg_port}/{pg_db}"
+        f"postgresql+psycopg2://{pg_user}:{pg_pass}@{pg_host}:{pg_port}/{pg_db}"
     )
 
     df_iter = pd.read_csv(
